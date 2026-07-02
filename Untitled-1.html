@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --card: #171a21;
+    --border: #262b35;
+    --text: #e8e9ec;
+    --muted: #8b909c;
+    --accent: #5b8cff;
+    --accent-hover: #4472e8;
+    --error: #ff6b6b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+  }
+
+  .card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 32px 28px;
+  }
+
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 24px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px 12px;
+    background: #0f1115;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  input:focus {
+    border-color: var(--accent);
+  }
+
+  .error {
+    color: var(--error);
+    font-size: 13px;
+    min-height: 16px;
+    margin: -4px 0 0;
+  }
+
+  button {
+    margin-top: 4px;
+    padding: 11px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  button:hover {
+    background: var(--accent-hover);
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .success {
+    display: none;
+    text-align: center;
+  }
+
+  .success.show {
+    display: block;
+  }
+
+  .success h1 {
+    color: #4caf50;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div id="loginView">
+      <h1>Bienvenido de nuevo</h1>
+      <p class="subtitle">Ingresa tus credenciales para continuar</p>
+
+      <form id="loginForm" novalidate>
+        <div>
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+        <div>
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <p class="error" id="errorMsg"></p>
+        <button type="submit">Iniciar sesión</button>
+      </form>
+
+      <p class="footer">¿No tienes cuenta? <a href="#">Regístrate</a></p>
+    </div>
+
+    <div class="success" id="successView">
+      <h1>¡Listo!</h1>
+      <p class="subtitle">Has iniciado sesión correctamente.</p>
+    </div>
+  </div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const errorMsg = document.getElementById('errorMsg');
+  const loginView = document.getElementById('loginView');
+  const successView = document.getElementById('successView');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorMsg.textContent = '';
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!email || !password) {
+      errorMsg.textContent = 'Completa ambos campos.';
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      errorMsg.textContent = 'Ingresa un correo válido.';
+      return;
+    }
+
+    if (password.length < 6) {
+      errorMsg.textContent = 'La contraseña debe tener al menos 6 caracteres.';
+      return;
+    }
+
+    // Aquí iría la llamada real a tu backend/API de autenticación.
+    // Por ahora simulamos un login exitoso:
+    loginView.style.display = 'none';
+    successView.classList.add('show');
+  });
+</script>
+
+</body>
+</html>
